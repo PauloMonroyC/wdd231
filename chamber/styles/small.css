@@ -189,6 +189,7 @@ a {
     border: 1px solid var(--secondary-color);
     border-radius: 8px;
     overflow: hidden;
+    animation: cardIn 0.6s ease-out both;
 }
 
 .member-card a {
@@ -585,6 +586,7 @@ footer a {
   background-color: var(--surface-color);
   border: 1px solid var(--accent-color);
   border-radius: 8px;
+  animation: cardIn 0.6s ease-out both;
 }
 
 .membership-card h3{
@@ -699,13 +701,11 @@ dialog::backdrop {
 
 /*----ANIMATION FOR CARDS ----------*/
 
-.member-card {
-  animation: cardIn 0.6s ease-out both;
-}
 
-.membership-card:nth-of-type(2) { animation-delay: 0.15s; }
-.membership-card:nth-of-type(3) { animation-delay: 0.3s; }
-.membership-card:nth-of-type(4) { animation-delay: 0.45s; }
+
+.member-card:nth-of-type(2) { animation-delay: 0.15s; }
+.member-card:nth-of-type(3) { animation-delay: 0.3s; }
+.member-card:nth-of-type(4) { animation-delay: 0.45s; }
 
 @keyframes cardIn {
   from  {opacity: 0; transform: translateY(1.5rem);}
@@ -716,10 +716,6 @@ dialog::backdrop {
   .member-card {
     animation: none;
   }
-}
-
-.membership-card {
-  animation: cardIn 0.6s ease-out both;
 }
 
 .membership-card:nth-of-type(2) { animation-delay: 0.15s; }
