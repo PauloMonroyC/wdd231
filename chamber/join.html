@@ -3,9 +3,184 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
+    <title>Discover Local Businesses in Our Community</title>
+    <meta name="description" content="Welcome to the Lima Chamber of Commerce. Connect with local businesses, check the weather, discover upcoming events, and join our growing community.">
+    <meta name="author" content="Paulo Andree Monroy Cotrina">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://paulomonroyc.github.io/wdd231/chamber/index.html">
+    <meta property="og:title" content="Discover Local Businesses in Our Community">
+    <meta property="og:description" content="Welcome to the Lima Chamber of Commerce. Connect with local businesses, check the weather, discover upcoming events, and join our growing community.">
+    <meta property="og:image" content="https://paulomonroyc.github.io/wdd231/chamber/images/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Lima Chamber of Commerce, connecting local businesses">
+
+    <link rel="stylesheet" href="styles/normalize.css">
+    <link rel="stylesheet" href="styles/small.css">
+    <link rel="stylesheet" href="styles/larger.css">
     
+    <script src="scripts/navigation.js" defer></script>
+    <script src="scripts/darkmode.js" defer></script>
+    <script src="scripts/spotlights.js" defer></script>
+    <script src="scripts/weather.js" defer></script>
+    <script src="scripts/date.js" defer></script>
+    <script src="scripts/join.js" defer></script>
+
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat&display=swap">
+
+    <link rel="icon" href="images/favicon1.ico">
+
+    <link rel="canonical" href="https://paulomonroyc.github.io/wdd231/chamber/index.html">
+
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header>
+        <img src="images/logo-horizontal.svg" alt="Lima Chamber of Commerce logo" width="260" height="60">
+        <div class="spanname">
+            <span>Lima Chamber of Commerce</span>  
+        </div>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false">◐</button>
+        <button id="ham-btn" class="hamburguer" aria-label="Toggle navigation menu" aria-expanded="false"></button>
+    </header>
+    
+    <nav id="nav-bar" class="navigation">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="discover.html">Discover</a></li>
+            <li><a href="directory.html">Directory</a></li>
+            <li class="current"><a href="join.html" aria-current="page">Join</a></li>
+            
+        </ul>
+    </nav>
+    
+    
+    <main id="main">
+        
+        <h1>Join the Chamber</h1>
+
+            <div class="join-layout">
+
+                <form method="GET" action="thankyou.html" class="join-form">
+                    <label>First Name<input type="text" name="first" required autocomplete="given-name" title="Your First Name"></label>
+                    <label>Last Name<input type="text" name="last" required autocomplete="family-name" title="Your Last Name"></label>
+                    <label>Organizational Title<input type="text" name="title" required autocomplete="organization-title" pattern="[A-Za-z \-]{7,}" title="Use only letters, hyphens, and spaces (minimun 7 characters)"></label>
+                    <label>Email Address <input type="email" name="email" required placeholder="youremail@gmail.com"  title="Your Email" autocomplete="email"></label>
+                    <label>Mobile Phone Number <input type="tel" name="phone"  autocomplete="tel" title="A Phone Number with dashes" placeholder="987-555-1234" ></label>
+                    <label>Business/Organization Name<input type="text" name="organization" required autocomplete="organization" title="Enter the name of your business or organization"></label>
+                    
+                    <fieldset>
+                        <legend>Membership Level</legend>
+                        <label><input type="radio" name="membership" value="np" required> NP Membership (no fee)</label>
+                        <label><input type="radio" name="membership" value="bronze"> Bronze membership</label>
+                        <label><input type="radio" name="membership" value="silver"> Silver membership</label>
+                        <label><input type="radio" name="membership" value="gold"> Gold membership</label>
+                    </fieldset>
+
+                    <label>Business/Organization Description <textarea name="description" title="Briefly describe your business or organization" rows="5"></textarea></label>
+
+                    <input type="hidden" name="timestamp" id="timestamp">
+                
+                    <button type="submit">Submit Application</button>
+                </form>
+
+            <aside class="membership-levels"aria-labelledby="levels-title">
+                <h2 id="levels-title">Membership Levels</h2>
+
+
+                <article class="membership-card">
+                    <h3>NP Membership</h3>
+                    <button type="button" class="learn-more" data-modal="modal-np">View benefits</button>
+                </article>        
+                <article class="membership-card">
+                    <h3>Bronze Membership</h3>
+                    <button type="button" class="learn-more" data-modal="modal-bronze">View benefits</button>
+                </article>
+                <article class="membership-card">
+                    <h3>Silver Membership</h3>
+                    <button type="button" class="learn-more" data-modal="modal-silver">View benefits</button>
+                </article>
+                <article class="membership-card">
+                    <h3>Gold Membership</h3>
+                    <button type="button" class="learn-more" data-modal="modal-gold">View benefits</button>
+                </article>
+            </aside>
+        </div>
+
+        <dialog id="modal-np">
+            <h2>NP Membership</h2>
+            <p>Free for non-profit organizations.</p>
+            <ul>
+                <li>Listing in the member directory</li>
+                <li>Access to community events</li>
+            </ul>
+            <button type="button" class="close">Close</button>
+        </dialog>
+
+        <dialog id="modal-bronze">
+            <h2>Bronze Membership</h2>
+            <p>S/ 150 per year. A great starting point for small businesses.</p>
+            <ul>
+                <li>Listing in the member directory</li>
+                <li>Access to community events</li>
+                <li>10% discount on chamber events</li>
+                <li>Monthly business newsletter</li>
+            </ul>
+            <button type="button" class="close">Close</button>
+        </dialog>
+
+        <dialog id="modal-silver">
+            <h2>Silver Membership</h2>
+            <p>S/ 350 per year. More visibility and training for growing businesses.</p>
+            <ul>
+                <li>Everything in Bronze</li>
+                <li>20% discount on chamber events</li>
+                <li>Free business training workshops</li>
+                <li>Promotion on the chamber's social media</li>
+            </ul>
+            <button type="button" class="close">Close</button>
+        </dialog>
+
+        <dialog id="modal-gold">
+            <h2>Gold Membership</h2>
+            <p>S/ 700 per year. Our top level, with the best exposure and perks.</p>
+            <ul>
+                <li>Everything in Silver</li>
+                <li>Spotlight position on the chamber home page</li>
+                <li>Free admission to all chamber events</li>
+                <li>Priority booth at the annual business fair</li>
+            </ul>
+            <button type="button" class="close">Close</button>
+        </dialog>
+    </main>
+
+    <footer>
+         <div class="footer-contact">
+            <address>
+                <strong>Lima Chamber of Commerce</strong><br>
+                Av. Larco 345, Miraflores<br>
+                Lima, Perú<br>
+                <a href="mailto:453anonimo.net@gmail.com">453anonimo.net@gmail.com</a>
+                <a href="tel:+51912816783">(+51) 912 816 783</a>
+            </address>
+        </div>
+         <div class="social">
+            <a href="https://github.com/PauloMonroyC" target="_blank"><img src="images/github.svg" alt="Git Hub profile" width="24" height="24"></a>
+            <a href="https://www.linkedin.com/in/paulo-monroy-166b49391/" target="_blank"><img src="images/linkedin.svg" alt="Linkedin profile" width="24" height="24"></a>
+            <a href="https://www.instagram.com/paulomonroy_4/" target="_blank"><img src="images/instagram.svg" alt="Instagram profile" width="24" height="24"></a>
+        </div>
+        <div class="footer-info">
+            <p>WDD 231 Chamber of Commerce Project</p>
+            <p>&copy; <span id="currentyear"></span> Paulo Andreé Monroy Cotrina</p>
+            <p>Lima, Perú</p>
+            <p>Last Modification: <span id="lastModified"></span></p>
+        </div>
+
+    </footer>
 </body>
 </html>

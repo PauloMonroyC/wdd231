@@ -91,3 +91,23 @@
     font-size: 1.2rem;
   }
 }
+
+/* --- CARDS FOR MEMBERSHIO LEVELS --- */
+
+.join-layout {
+  grid-template-columns: 2fr 1fr;
+  align-items: start;
+}
+
+
+/*------- THANKYOU  ------*/ 
+
+@media only screen and (min-width: 48rem) {
+  .thankyou {
+    padding: 2rem;
+  }
+
+  .summary {
+    max-width: 32rem;
+  }
+}

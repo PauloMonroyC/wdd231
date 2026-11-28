@@ -558,3 +558,214 @@ footer a {
 
 
 #forecast { min-height: 5rem; }
+
+
+/*-----Distribution for cards -----*/
+
+.join-layout {
+  display: grid;
+  gap: 2rem;
+  padding: 1rem;
+
+}
+
+.membership-levels {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+}
+
+.membership-levels h2{
+  margin: 0;
+}
+
+.membership-card {
+  padding: 1rem;
+  text-align: center;
+  background-color: var(--surface-color);
+  border: 1px solid var(--accent-color);
+  border-radius: 8px;
+}
+
+.membership-card h3{
+  margin: 0 0 0.75rem;
+
+}
+
+.learn-more, 
+dialog .close {
+  min-height: 2.75rem;
+  padding: 0.5rem 1.25rem;
+  font: inherit;
+  font-weight: 700;
+  color: var(--primary-color);
+  background-color: var(--accent-color);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+
+dialog {
+  max-width: min(90vw, 28rem);
+  padding: 1.5rem;
+  color: var(--text-color);
+  background-color: var(--surface-color);
+  border: 2px solid var(--accent-color);
+  border-radius: 8px;
+
+}
+
+dialog::backdrop {
+  background-color: rgb(0 0 0 / 60%);
+}
+
+
+/*----FORM---*/
+
+.join-form  {
+  display: grid;
+  gap: 1rem;
+
+}
+
+.join-form label {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 600;
+
+}
+
+.join-form input:not([type='radio']),
+.join-form select,
+.join-form textarea {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  font: inherit;
+  color: var(--text-color);
+  background-color: var(--surface-color);
+  border: 2px solid var(--secondary-color);
+  border-radius: 6px;
+}
+
+.join-form input:focus-visible,
+.join-form textarea:focus-visible,
+.join-form select:focus-visible,
+.join-form button:focus-visible {
+  outline: 3px solid var(--accent-color);
+  outline-offset: 2px;
+
+}
+
+.join-form fieldset {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--secondary-color);
+  border-radius: 6px;
+
+}
+
+.join-form fieldset label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  font-weight: 400;
+
+}
+
+.join-form input[type="radio"] {
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  min-height: 0;
+  margin: 0;
+  accent-color: var(--primary-color);
+}
+
+
+.join-form button[type="submit"] {
+  min-height: 3rem;
+  font: inherit;
+  font-weight: 700;
+  color: var(--on-primary);
+  background-color: var(--primary-color);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/*----ANIMATION FOR CARDS ----------*/
+
+.member-card {
+  animation: cardIn 0.6s ease-out both;
+}
+
+.membership-card:nth-of-type(2) { animation-delay: 0.15s; }
+.membership-card:nth-of-type(3) { animation-delay: 0.3s; }
+.membership-card:nth-of-type(4) { animation-delay: 0.45s; }
+
+@keyframes cardIn {
+  from  {opacity: 0; transform: translateY(1.5rem);}
+  to    {opacity: 1; transform: none;}
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .member-card {
+    animation: none;
+  }
+}
+
+.membership-card {
+  animation: cardIn 0.6s ease-out both;
+}
+
+.membership-card:nth-of-type(2) { animation-delay: 0.15s; }
+.membership-card:nth-of-type(3) { animation-delay: 0.3s; }
+.membership-card:nth-of-type(4) { animation-delay: 0.45s; }
+
+@keyframes cardIn {
+  from  {opacity: 0; transform: translateY(1.5rem);}
+  to    {opacity: 1; transform: none;}
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .membership-card {
+    animation: none;
+  }
+}
+
+
+/*------- THANKYOU  ------*/ 
+
+.thankyou {
+  padding: 1.5rem 1rem 2rem;
+}
+
+.thankyou h1 {
+  margin-top: 0;
+}
+
+.summary {
+  margin-top: 1.5rem;
+  padding: 1rem 1.25rem;
+  background-color: var(--surface-color);
+  border: 1px solid var(--accent-color);
+  border-radius: 8px;
+}
+
+.summary h2 {
+  margin-top: 0;
+}
+
+.summary dt {
+  margin-top: 0.75rem;
+  font-weight: 700;
+}
+
+.summary dd {
+  margin: 0.15rem 0 0;
+  overflow-wrap: anywhere;
+}
