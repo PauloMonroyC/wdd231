@@ -64,46 +64,40 @@
   footer address a {
   margin-inline: 0;
 
-    }
+  }
 
   .footer-info {
     justify-self: end;
   }
-}
-
-@media only screen and (min-width: 48rem) {
   .home-grid {
     grid-template-columns: repeat(2, 1fr);
     padding: 1.5rem 2rem;
   }
-
+  
     #spotlights-section {
     grid-column: 1 / -1;
   }
-
+  
    #spotlights {
     grid-template-columns: repeat(3, 1fr);
     min-height: 18rem;
   }
-
+  
     .cta {
     bottom: 2rem;
     font-size: 1.2rem;
   }
-}
 
-/* --- CARDS FOR MEMBERSHIO LEVELS --- */
+  /* --- CARDS FOR MEMBERSHIP LEVELS --- */
 
-.join-layout {
-  grid-template-columns: 2fr 1fr;
-  align-items: start;
-}
+  .join-layout {
+    grid-template-columns: 2fr 1fr;
+    align-items: start;
+  }
 
+  /*------- THANKYOU  ------*/ 
 
-/*------- THANKYOU  ------*/ 
-
-@media only screen and (min-width: 48rem) {
-  .thankyou {
+   .thankyou {
     padding: 2rem;
   }
 
@@ -111,3 +105,7 @@
     max-width: 32rem;
   }
 }
+
+
+
+
