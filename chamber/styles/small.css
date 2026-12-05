@@ -821,6 +821,9 @@ dialog::backdrop {
   width: 100%;
   max-width: 300px;
   height: auto;
+  aspect-ratio: 3/2;
+  object-fit: over;
+  object-position: center;
   border-radius: 6px;
 }
 
