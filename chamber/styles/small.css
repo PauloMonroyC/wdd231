@@ -828,7 +828,7 @@ dialog::backdrop {
 }
 
 .place address {
-  font-size: normal;
+  font-style: normal;
   font-weight: 600;
 }
 
