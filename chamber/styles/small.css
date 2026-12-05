@@ -851,3 +851,7 @@ dialog::backdrop {
   border-left: 4px solid var(--accent-color);
   border-radius: 4px;
 }
+
+.place {
+  min-height: 100vh;
+}
