@@ -766,3 +766,85 @@ dialog::backdrop {
   overflow-wrap: anywhere;
 }
 
+/*Discover page*/
+
+.discover {
+  padding: 1rem;
+}
+
+.places {
+  display: grid; 
+  gap: 1rem;
+  grid-template-columns: 1fr;
+  grid-template-areas: 
+    "card1"
+    "card2"
+    "card3"
+    "card4"
+    "card5"
+    "card6"
+    "card7"
+    "card8";
+}
+
+.place:nth-child(1) { grid-area: card1; }
+.place:nth-child(2) { grid-area: card2; }
+.place:nth-child(3) { grid-area: card3; }
+.place:nth-child(4) { grid-area: card4; }
+.place:nth-child(5) { grid-area: card5; }
+.place:nth-child(6) { grid-area: card6; }
+.place:nth-child(7) { grid-area: card7; }
+.place:nth-child(8) { grid-area: card8; }
+
+.place {
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+  padding: 1rem;
+  background-color: var(--surface-color);
+  border: 1px solid var(--accent-color);
+  border-radius: 8px;
+}
+
+.place h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.place figure {
+  display: grid;
+  justify-items: center;
+  margin: 0;
+}
+
+.place img {
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  border-radius: 6px;
+}
+
+.place address {
+  font-size: normal;
+  font-weight: 600;
+}
+
+.place p {
+  margin: 0;
+}
+
+.place .learn-more {
+  justify-self: start;
+}
+
+/* visit-message*/
+
+.visit-message {
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+  color: var(--text-color);
+  background-color: var(--surface-color);
+  border-left: 4px solid var(--accent-color);
+  border-radius: 4px;
+}

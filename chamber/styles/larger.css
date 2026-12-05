@@ -106,6 +106,31 @@
   }
 }
 
+/* hover over desktop view */
+
+@media (min-width: 641px) and (hover: hover) {
+  .place figure {
+    overflow: hidden;
+    border-radius: 6px;
+  }
+
+  .place img{
+    transition: transform 0.4s ease, filter 0.4s ease;
+  }
+
+  .place img:hover {
+    transform: scale(1.08);
+    filter: brightness(1.1) saturate(1.2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .place img{ 
+    transition: none;
+  }
+}
+
+
 
 
 

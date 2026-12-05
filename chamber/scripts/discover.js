@@ -33,3 +33,36 @@ places.forEach((place, index) => {
     container.appendChild(card);
 
 });
+
+
+//localStorage 
+
+const visitMessage = document.querySelector('#visit-message');
+const MS_PER_DAY = 1000 * 60 * 60 * 24;
+const now = Date.now();
+
+let lastVisit = null;
+try {
+  lastVisit = Number(localStorage.getItem('lastVisit')) || null;
+} catch (error) {
+  console.error(error);
+}
+
+if (!lastVisit) {
+    visitMessage.textContent = 'Welcome! Let us know if you have any questions.';
+} else {
+  const difference = now - lastVisit;
+
+    if (difference < MS_PER_DAY) {
+        visitMessage.textContent = 'Back so soon! Awesome!';
+    } else {
+    const days = Math.floor(difference / MS_PER_DAY);
+    visitMessage.textContent = `You last visited ${days} ${days === 1 ? 'day' : 'days'} ago.`;
+  }
+}
+
+try {
+    localStorage.setItem('lastVisit', now);
+} catch (error) {
+  console.error(error);
+}

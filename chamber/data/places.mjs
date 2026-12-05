@@ -4,7 +4,7 @@ export const places = [
     name:"Plaza Mayor de Lima",
     address: "Plaza Mayor, Cercado de Lima, Lima 15001",
     description:"The historic main square of Lima, at the heart of the city founded in 1535. It is surrounded by the Cathedral, the Government Palace, and the Municipal Palace.",
-    image: "https://commons.wikimedia.org/wiki/File:Plaza_Mayor_de_Lima-1.jpg"
+    image: "plaza-mayor.webp"
  },
   {
     id: 2,

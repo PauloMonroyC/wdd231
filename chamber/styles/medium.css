@@ -1,0 +1,23 @@
+/*Discover page*/
+
+@media (min-width: 641px) {
+    .places {
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-areas: 
+        "card1 card1 card2"
+        "card3 card4 card2"
+        "card5 card5 card6"
+        "card7 card8 card6";
+    }
+}
+
+
+@media (min-width: 1025px) {
+    .places {
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-areas: 
+        "card1 card1 card2 card3"
+        "card4 card5 card2 card6"
+        "card7 card7 card8 card8";
+    }
+}
