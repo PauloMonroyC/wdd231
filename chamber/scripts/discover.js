@@ -2,6 +2,11 @@ import { places } from "../data/places.mjs";
 
 const container = document.querySelector('#places');
 
+const dialog = document.querySelector('#place-dialog');
+const dialogTitle = document.querySelector('#place-dialog-title');
+const dialogAddress = document.querySelector('#place-dialog-address');
+const dialogText = document.querySelector('#place-dialog-text');
+
 places.forEach((place, index) => {
     const card = document.createElement('article');
     const title = document.createElement('h2');
@@ -28,6 +33,18 @@ places.forEach((place, index) => {
     button.setAttribute('type', 'button');
     button.classList.add('learn-more'); 
     button.textContent = 'learn more';
+
+    button.addEventListener('click', () => {
+        dialogTitle.textContent = place.name;
+        dialogAddress.textContent = place.address;
+        dialogText.textContent = place.details;
+        dialog.showModal();
+    });
+
+    dialog.querySelector('.close').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', event => {
+        if (event.target === dialog) dialog.close();
+    });
 
     card.append(title, figure, address, description, button);
     container.appendChild(card);
