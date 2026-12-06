@@ -29,8 +29,6 @@ header {
     align-items: center;
     border-bottom: solid 5px var(--border-color);
     column-gap: 8px;
-   
-  
 }
 
 header img {
