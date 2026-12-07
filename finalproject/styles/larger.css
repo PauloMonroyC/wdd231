@@ -1,10 +1,35 @@
 @media only screen and (min-width: 38rem) {
     
-    main {
+    main,
+    footer {
         max-width: 900px;
         margin: 0 auto;
     }
 
     header  {
-    grid-template-columns: 250px 1fr 44px 44px;    }
+    grid-template-columns: 250px 1fr 44px 44px;
+    }
+
+    .hamburguer {
+        display: none;
+    }
+
+    .navigation {
+        display: block;
+    }
+    .navigation ul {
+        display: flex;
+    }
+
+     .navigation a{
+        border: none;
+    }
+
+    footer {
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    padding: 1.5rem 2rem;
+    text-align: left;
+  }
+
 }
