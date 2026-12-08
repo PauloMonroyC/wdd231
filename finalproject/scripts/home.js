@@ -1,4 +1,4 @@
-import { motorcycles } from "../data/motorcycles.mjs";
+import { getMotorcycles } from './data.mjs';
 import { updateCartBadge } from './cart.mjs';
 import {
   createMotoCard, createImage, createRating,
@@ -35,9 +35,9 @@ function renderHero(moto) {
   price.classList.add('price');
   actions.classList.add('card-actions');
   stats.classList.add('hero-stats');
-  
-  media.appendChild(createImage(moto, { eager: true, width: 800, height: 533 })); media.appendChild(createImage(moto, { eager: true, width: 800, height: 533 }));
-  
+
+  media.appendChild(createImage(moto, { eager: true, width: 800, height: 533 }));
+
   kicker.textContent = moto.tagline;
   name.textContent = `${moto.brand} ${moto.model}`;
   description.textContent = moto.description;
@@ -52,8 +52,7 @@ function renderHero(moto) {
   specsButton.classList.add('btn', 'btn-outline');
   specsButton.textContent = 'View specs';
   specsButton.addEventListener('click', () => openSpecs(moto));
-  
-  
+
   actions.append(addButton, specsButton);
 
   HERO_STATS.forEach(([key, label]) => {
@@ -67,21 +66,32 @@ function renderHero(moto) {
     item.append(value, caption);
     stats.appendChild(item);
   });
-  
+
   content.append(kicker, name, createRating(moto), description, price, actions);
   heroContainer.append(media, content, stats);
 }
 
-function renderFeatured() {
+function renderFeatured(motorcycles) {
   motorcycles
     .filter(moto => moto.featured)
     .slice(0, 3)
     .forEach(moto => featuredContainer.appendChild(createMotoCard(moto)));
 }
 
-updateCartBadge();
-setupSpecsDialog();
+async function init() {
+  updateCartBadge();
+  setupSpecsDialog();
 
-const heroMoto = motorcycles.find(moto => moto.hero) ?? motorcycles[0];
-renderHero(heroMoto);
-renderFeatured();
+  const motorcycles = await getMotorcycles();
+
+  if (motorcycles.length === 0) {
+    featuredContainer.textContent = 'Sorry, the motorcycles could not be loaded. Please try again later.';
+    return;
+  }
+
+  const heroMoto = motorcycles.find(moto => moto.hero) ?? motorcycles[0];
+  renderHero(heroMoto);
+  renderFeatured(motorcycles);
+}
+
+init();

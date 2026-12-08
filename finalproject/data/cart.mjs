@@ -2,35 +2,35 @@ const STORAGE_KEY = 'motozone-cart';
 const MAX_QTY = 5;
 
 export function getCart() {
-    try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-        return Array.isArray(saved) ? saved : [];
-    } catch (error) {
-        console.error(error);
-        return [];
-    }
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    return Array.isArray(saved) ? saved : [];
+  } catch (error) {
+    console.error(error);
+    return [];
+  }
 }
 
 function saveCart(cart) {
-    try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
-    } catch (error) {
-        console.error(error);
-    }
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
+  } catch (error) {
+    console.error(error);
+  }
 }
 
 export function addToCart(id) {
-    const cart  = getCart();
-    const item = cart.find(entry => entry.id === id);
+  const cart = getCart();
+  const item = cart.find(entry => entry.id === id);
 
-    if (item) {
+  if (item) {
     item.qty = Math.min(item.qty + 1, MAX_QTY);
-    } else {
+  } else {
     cart.push({ id, qty: 1 });
-    }
+  }
 
-    saveCart(cart);
-    return cart;
+  saveCart(cart);
+  return cart;
 }
 
 export function changeQuantity(id, change) {
@@ -57,6 +57,7 @@ export function cartCount() {
   return getCart().reduce((sum, entry) => sum + entry.qty, 0);
 }
 
+// Updates the number shown on the cart icon of the header
 export function updateCartBadge() {
   const count = cartCount();
   const badge = document.querySelector('#cart-count');

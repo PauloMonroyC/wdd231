@@ -19,8 +19,6 @@
     --star-empty: #4A4A4A;
 }
 
-/*------------------ DARK MODE ------------------------- */
-
 [data-theme="light"] {
     --primary-color: #FFFFFF;
     --secondary-color: #EAEAEA;
@@ -38,8 +36,7 @@
     --star-empty: #CFCFCF;
 }
 
-
-/*General*/
+/* ===================== GENERAL ===================== */
 
 * {
     margin: 0;
@@ -47,26 +44,23 @@
     box-sizing: border-box;
 }
 
-body{
+body {
     font-family: var(--body-font);
     background-color: var(--background-color);
     color: var(--text-color);
     line-height: 1.6;
-
-
 }
 
-h1,h2,h3,h4 {
+h1, h2, h3, h4 {
     font-family: var(--heading-font);
     font-weight: 700;
     line-height: 1.15;
     text-transform: uppercase;
 }
 
-a { 
+a {
     color: var(--link-color);
 }
-
 
 img {
     max-width: 100%;
@@ -74,6 +68,7 @@ img {
 
 :focus-visible {
     outline: 3px solid var(--link-color);
+    outline-offset: 2px;
 }
 
 [hidden] {
@@ -87,7 +82,6 @@ img {
     overflow: hidden;
     clip-path: inset(50%);
     white-space: nowrap;
-
 }
 
 .skip-link {
@@ -99,12 +93,12 @@ img {
     left: 0.5rem;
     top: 0.5rem;
     z-index: 20;
-    padding: 0.5rem, 1rem;
-    color: var(--on-accent);    
+    padding: 0.5rem 1rem;
+    color: var(--on-accent);
     background-color: var(--accent-color);
 }
 
-/* buttons */
+/* ===================== BUTTONS ===================== */
 
 .btn {
     display: inline-flex;
@@ -150,8 +144,8 @@ img {
     cursor: not-allowed;
 }
 
-
-/* Header */
+/* ===================== HEADER ===================== */
+/* Row 1: brand | cart | theme | menu. Row 2 (mobile): the menu list. */
 
 header {
     display: grid;
@@ -225,15 +219,14 @@ header {
     cursor: pointer;
 }
 
-
-/*------------------ HAMBURGUER BUTTON------------------------- */
+/* ---------- Hamburger button ---------- */
 
 .hamburguer::before {
     content: "\2630";
 }
 
-.hamburguer.show::before{
-    content:"\000D7";
+.hamburguer.show::before {
+    content: "\00D7";
 }
 
 .hamburguer {
@@ -247,7 +240,7 @@ header {
     cursor: pointer;
 }
 
-/*------------------ NAVIGATION MENU------------------------- */
+/* ---------- Navigation ---------- */
 
 .navigation {
     display: none;
@@ -256,7 +249,7 @@ header {
     margin: 6px -10px -6px;
 }
 
-.navigation.show{
+.navigation.show {
     display: block;
 }
 
@@ -284,7 +277,7 @@ header {
     border-left: 5px solid var(--accent-color);
 }
 
-/*   main   */
+/* ===================== MAIN ===================== */
 
 main {
     max-width: 72rem;
@@ -315,7 +308,7 @@ main > h1 {
     text-align: center;
 }
 
-/* Hero */
+/* ===================== HERO ===================== */
 
 .hero {
     position: relative;
@@ -329,6 +322,7 @@ main > h1 {
     border-bottom: 3px solid var(--accent-color);
 }
 
+/* Big faded model name behind the content (decoration only) */
 .hero::before {
     content: attr(data-watermark);
     content: attr(data-watermark) / "";
@@ -404,7 +398,7 @@ main > h1 {
     color: var(--link-color);
 }
 
-/* Motorcycle cards */
+/* ===================== MOTORCYCLE CARDS ===================== */
 
 .moto-grid {
     display: grid;
@@ -482,7 +476,7 @@ main > h1 {
     flex: 1;
 }
 
-/* stars */
+/* ---------- Star rating ---------- */
 
 .rating {
     display: flex;
@@ -509,7 +503,7 @@ main > h1 {
     -webkit-text-fill-color: transparent;
 }
 
-/* controls */
+/* ===================== CATALOG CONTROLS ===================== */
 
 .catalog-controls {
     display: grid;
@@ -567,7 +561,7 @@ main > h1 {
     color: var(--muted-text);
 }
 
-/* modals */
+/* ===================== MODAL (SPECS) ===================== */
 
 dialog {
     width: min(92vw, 28rem);
@@ -588,27 +582,31 @@ dialog h2 {
     font-size: 1.8rem;
 }
 
-.specs-list {
+.specs-list,
+.details-list {
     display: grid;
     grid-template-columns: auto 1fr;
     gap: 0.4rem 1rem;
     margin: 1rem 0;
 }
 
-.specs-list dt {
+.specs-list dt,
+.details-list dt {
     font-weight: 700;
     color: var(--muted-text);
 }
 
-.specs-list dd {
+.specs-list dd,
+.details-list dd {
     margin: 0;
+    overflow-wrap: anywhere;
 }
 
 dialog .price {
     margin: 0 0 1rem;
 }
 
-/* cart */
+/* ===================== CART ===================== */
 
 .cart-layout {
     display: grid;
@@ -616,8 +614,7 @@ dialog .price {
 }
 
 .cart-panel,
-.checkout-form,
-.confirmation {
+.checkout-form {
     padding: 1rem;
     background-color: var(--surface-color);
     border: 1px solid var(--border-color);
@@ -727,7 +724,7 @@ dialog .price {
     color: var(--link-color);
 }
 
-/* checkout  */
+/* ---------- Checkout form ---------- */
 
 .checkout-form {
     display: grid;
@@ -789,33 +786,45 @@ dialog .price {
     border-radius: 4px;
 }
 
-.confirmation {
-    margin-top: 1rem;
-    text-align: center;
+/* ---------- Thank you page ---------- */
+
+.thanks-grid {
+    display: grid;
+    gap: 1.5rem;
 }
 
-.confirmation h2 {
-    margin-bottom: 0.75rem;
-    font-size: 1.8rem;
-    color: var(--link-color);
+.order-items {
+    list-style: none;
 }
 
-.confirmation p {
-    margin-bottom: 1rem;
+.order-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--border-color);
 }
 
-/* footer section */
+.thanks-grid + .section-cta {
+    margin-top: 1.5rem;
+}
 
+/* ===================== FOOTER ===================== */
 
 footer {
-  display: grid;
-  gap: 1.5rem;
-  padding: 1.5rem 1rem;
-  font-size: 0.9rem;
-  text-align: center;
-  color: var(--text-color);
-  background-color: var(--primary-color);
-  border-top: 3px solid var(--accent-color);
+    display: grid;
+    gap: 1.5rem;
+    padding: 1.5rem 1rem;
+    font-size: 0.9rem;
+    text-align: center;
+    color: var(--text-color);
+    background-color: var(--primary-color);
+    border-top: 3px solid var(--accent-color);
+}
+
+footer address {
+    font-style: normal;
+    line-height: 1.6;
 }
 
 footer address a {
@@ -826,48 +835,44 @@ footer address a {
     margin-inline: auto;
 }
 
-.footer-info p {
-  margin: 0;
-  line-height: 1.5;
+footer a {
+    color: var(--link-color);
 }
 
 .footer-info {
-  display: grid;
-  gap: 0.6rem;
+    display: grid;
+    gap: 0.6rem;
 }
 
-footer p {
-  margin: 0 0 0.25rem;
+.footer-info p {
+    margin: 0;
+    line-height: 1.5;
 }
 
-footer address {
-  font-style: normal;
-  line-height: 1.6;
-}
-
-footer a {
-  color: var(--link-color);
+.footer-links a {
+    display: inline-block;
+    padding: 0.4rem 0.5rem;
 }
 
 .social {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
 }
 
 .social a {
-  display: grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  background-color: #F5F5F5;
-  border-radius: 50%;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    background-color: #F5F5F5;
+    border-radius: 50%;
 }
 
 .social a:hover,
 .social a:focus-visible {
-  background-color: var(--accent-color);
+    background-color: var(--accent-color);
 }
 
 .social img {
@@ -883,8 +888,3 @@ footer a {
         transition: none !important;
     }
 }
-
-
-
-
-

@@ -12,14 +12,13 @@
     <meta property="og:title" content="Shopping Cart | MotoZone">
     <meta property="og:description" content="Review the motorcycles in your MotoZone shopping cart, check the total, and enter your shipping and payment details to complete your order.">
     <meta property="og:image" content="https://paulomonroyc.github.io/wdd231/finalproject/images/horizontal-image.jpg">
-    <meta property="og:image:width" content="1200"> 
-    <meta property="og:image:height" content="630">   
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="MotoZone, find your next motorcycle in our marketplace.">
 
     <link rel="stylesheet" href="styles/normalize.css">
     <link rel="stylesheet" href="styles/small.css">
     <link rel="stylesheet" href="styles/larger.css">
-    <script type="module" src="scripts/cart-page.js"></script>
 
     <script src="scripts/navigation.js" defer></script>
     <script src="scripts/darkmode.js" defer></script>
@@ -30,36 +29,31 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <link rel="icon" href="/finalproject/images/favicon.ico" sizes="32x32">
-    <link rel="icon" href="/finalproject/images/favicon.ico" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/finalproject/images/apple-touch-icon.png">
-    
+    <link rel="icon" href="images/favicon.ico" sizes="32x32">
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 
     <link rel="canonical" href="https://paulomonroyc.github.io/wdd231/finalproject/cart.html">
-
-
 </head>
 <body>
-    
     <a class="skip-link" href="#main">Skip to main content</a>
 
-
-<header>
+    <header>
         <a class="brand" href="index.html">
-            <img id="brand-logo" src="images/logo-horizontal-dark.svg" alt="Moto Zone logo" width="260" height="60">
+            <img id="brand-logo" src="images/logo-icon-dark.svg" alt="" width="40" height="40">
             <span>MotoZone</span>
         </a>
-        
-        
+
         <nav id="nav-bar" class="navigation" aria-label="Main">
             <ul>
-                <li><a href="index.html">HOME</a></li>
-                <li><a href="catalog.html">CATALOG</a></li>
-                <li class="current"><a href="cart.html"  aria-current="page">SHOPPING CART</a></li>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="catalog.html">Catalog</a></li>
+                <li class="current"><a href="cart.html" aria-current="page">Shopping Cart</a></li>
             </ul>
         </nav>
+
         <a class="cart-link" href="cart.html" aria-label="Shopping cart, 0 items">
-            <svg class="cart-icon" vieBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+            <svg class="cart-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
                 <path d="M3 4h2l2.4 10.2a2 2 0 0 0 2 1.5h7.4a2 2 0 0 0 1.9-1.4L20.5 8H6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                 <circle cx="10" cy="20" r="1.5" fill="currentColor"/>
                 <circle cx="17" cy="20" r="1.5" fill="currentColor"/>
@@ -67,26 +61,25 @@
             <span id="cart-count" class="cart-badge" hidden>0</span>
         </a>
 
-        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle light mode" aria-pressed="false">◐</button>
-        <button id="ham-btn" class="hamburguer" aria-label="Toggle navigation menu" aria-expanded="false"></button>
-       
-    </header> 
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle light mode" aria-pressed="false">◐</button>
+        <button type="button" id="ham-btn" class="hamburguer" aria-label="Toggle navigation menu" aria-expanded="false"></button>
+    </header>
 
     <main id="main">
         <h1>Shopping Cart</h1>
 
         <div class="cart-layout">
             <section id="cart-section" class="cart-panel" aria-labelledby="cart-title">
-                <h2 id="cart-title">Your Motorcycle</h2>
+                <h2 id="cart-title">Your Motorcycles</h2>
 
-                <p id="cart-empty" class="cart-empty" hidden>Your cart is empty. <a href="catalog.html">Browse the catalog</a> to add a motorcycle. </p>
+                <p id="cart-empty" class="cart-empty" hidden>Your cart is empty. <a href="catalog.html">Browse the catalog</a> to add a motorcycle.</p>
 
                 <ul id="cart-items" class="cart-items"></ul>
 
-                <p class="cart-total">Total: <strong id="cart-total">$0</strong></strong></p>
+                <p class="cart-total">Total: <strong id="cart-total">$0</strong></p>
             </section>
 
-            <form id="checkout-form" class="checkout-form" method="post" action="cart.html">
+            <form id="checkout-form" class="checkout-form" method="get" action="thankyou.html">
                 <fieldset>
                     <legend>Contact and Shipping</legend>
 
@@ -99,10 +92,11 @@
                     </label>
 
                     <label>Phone
-                        <input type="tel" name="phone" required autocomplete="tel" pattern="[0-9+ \-\(\)]{7,}" title="Enter a phone number (numbers, spaces, +, - and parenthesses)" placeholder="+51 999 999 999">
+                        <input type="tel" name="phone" required autocomplete="tel" pattern="[0-9+ \-\(\)]{7,}" title="Enter a phone number (numbers, spaces, +, - and parentheses)" placeholder="+51 999 999 999">
                     </label>
+
                     <label>Address
-                        <input type="text" name="address" required autocomplete="street-address">
+                        <input type="text" name="address" required autocomplete="address-line1">
                     </label>
 
                     <label>City
@@ -112,68 +106,56 @@
                     <label>Postal Code
                         <input type="text" name="postal-code" autocomplete="postal-code" inputmode="numeric">
                     </label>
-
                 </fieldset>
 
                 <fieldset>
                     <legend>Payment</legend>
 
-                    <p class="demo-note">This is a demo store. Do not enter real cart details. You canuse the test number 4242 4242 4242 4242.</p>
+                    <p class="demo-note">This is a demo store. Do not enter real card details. You can use the test number 4242 4242 4242 4242. The card fields are never sent or saved.</p>
 
                     <label>Card Number
-                        <input type="text" id="card-number" name="card-number" required autocomplete="cc-number" inputmode="numeric" maxlength="23" placeholder="1234 5278 9012 3456">
+                        <input type="text" id="card-number" required autocomplete="cc-number" inputmode="numeric" maxlength="23" placeholder="1234 5678 9012 3456">
                     </label>
 
                     <div class="form-row">
                         <label>Expiry (MM/YY)
-                            <input type="text" id="card-expiry" name="card-expiry" required autocomplete="cc-exp" inputmode="numeric" maxlength="5" placeholder="MM/YY" pattern="(0[1-9]|1[0-2])/[0-9]{2}" title="Use the format MM/YY, for example 08/29">
+                            <input type="text" id="card-expiry" required autocomplete="cc-exp" inputmode="numeric" maxlength="5" placeholder="MM/YY" pattern="(0[1-9]|1[0-2])/[0-9]{2}" title="Use the format MM/YY, for example 08/29">
                         </label>
 
                         <label>CVC
-                            <input type="text" id="card-cvc" name="card-cvc" required autocomplete="cc-csc" inputmode="numeric" maxlength="4" placeholder="123" pattern="[0-9]{3,4}" title="Enter the 3 or 4 digit security code">
+                            <input type="text" id="card-cvc" required autocomplete="cc-csc" inputmode="numeric" maxlength="4" placeholder="123" pattern="[0-9]{3,4}" title="Enter the 3 or 4 digit security code">
                         </label>
                     </div>
                 </fieldset>
-                
-                <button type="submit" id="place-order" class="btn btn-large">Place Order</button>
-                
-            </form> 
 
+                <button type="submit" id="place-order" class="btn btn-large">Place Order</button>
+            </form>
         </div>
 
-        <section id="confirmation" class="confirmation" tabindex="-1" aria-labelledby="confirmation-title" hidden>
-            <h2 id="confirmation-title">Order Received</h2>
-            <p id="confirmation-text"></p>
-            <p><a class="btn" href="catalog.html">Keep shopping</a></p>
-        </section>
-
         <p id="cart-status" class="visually-hidden" role="status"></p>
-
     </main>
 
     <footer>
-         <div class="footer-contact">
+        <div class="footer-contact">
             <address>
                 <strong>MotoZone | Website Marketplace</strong><br>
                 Av. Larco 345, Miraflores<br>
-                Lima, Perú<br>
+                Lima, Perú
                 <a href="mailto:453anonimo.net@gmail.com">453anonimo.net@gmail.com</a>
                 <a href="tel:+51912816783">(+51) 912 816 783</a>
             </address>
         </div>
-         <div class="social">
-            <a href="https://github.com/PauloMonroyC" target="_blank"><img src="images/github.svg" alt="Git Hub profile" width="24" height="24"></a>
-            <a href="https://www.linkedin.com/in/paulo-monroy-166b49391/" target="_blank"><img src="images/linkedin.svg" alt="Linkedin profile" width="24" height="24"></a>
-            <a href="https://www.instagram.com/paulomonroy_4/" target="_blank"><img src="images/instagram.svg" alt="Instagram profile" width="24" height="24"></a>
+        <div class="social">
+            <a href="https://github.com/PauloMonroyC" target="_blank" rel="noopener"><img src="images/github.svg" alt="GitHub profile" width="24" height="24"></a>
+            <a href="https://www.linkedin.com/in/paulo-monroy-166b49391/" target="_blank" rel="noopener"><img src="images/linkedin.svg" alt="LinkedIn profile" width="24" height="24"></a>
+            <a href="https://www.instagram.com/paulomonroy_4/" target="_blank" rel="noopener"><img src="images/instagram.svg" alt="Instagram profile" width="24" height="24"></a>
         </div>
         <div class="footer-info">
-            <p>WDD 231 Chamber of Commerce Project</p>
+            <p>WDD 231 Final Project</p>
             <p>&copy; <span id="currentyear"></span> Paulo Andreé Monroy Cotrina</p>
-            <p>Lima, Perú</p>
             <p>Last Modification: <span id="lastModified"></span></p>
+            <p class="footer-links"><a href="attributions.html">Attributions</a> | <a href="#">Project video</a></p>
         </div>
-
     </footer>
-    
 </body>
 </html>

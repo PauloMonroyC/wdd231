@@ -1,22 +1,18 @@
-import { motorcycles } from "../data/motorcycles.mjs";
-import { getCart, changeQuantity, removeFromCart, clearCart, updateCartBadge } from "../data/cart.mjs";
-import { formatPrice } from "../data/ui.mjs";
+import { getMotorcycles } from '../data/data.mjs';
+import { getCart, changeQuantity, removeFromCart, clearCart, updateCartBadge } from '../data/cart.mjs';
+import { formatPrice, announce } from '../data/ui.mjs';
 
 const cartList = document.querySelector('#cart-items');
 const cartEmpty = document.querySelector('#cart-empty');
 const cartTotal = document.querySelector('#cart-total');
-const cartSection = document.querySelector('#cart-section');
 const form = document.querySelector('#checkout-form');
 const submitButton = document.querySelector('#place-order');
-const confirmation = document.querySelector('#confirmation');
-const confirmationText = document.querySelector('#confirmation-text');
 
 const cardNumber = document.querySelector('#card-number');
 const cardExpiry = document.querySelector('#card-expiry');
 const cardCvc = document.querySelector('#card-cvc');
 
-
-/*  Cart list  */
+let motorcycles = [];
 
 function getItems() {
   return getCart()
@@ -68,7 +64,6 @@ function renderCart() {
     img.setAttribute('alt', '');
     img.setAttribute('width', '72');
     img.setAttribute('height', '48');
-    img.addEventListener('error', () => img.setAttribute('src', 'images/placeholder.svg'), { once: true });
 
     title.textContent = name(item);
     unitPrice.textContent = `${formatPrice(item.price)} each`;
@@ -106,6 +101,7 @@ function update(change) {
   renderCart();
 }
 
+
 function isValidCardNumber(value) {
   const digits = value.replace(/\D/g, '');
   if (digits.length < 13 || digits.length > 19) return false;
@@ -138,7 +134,6 @@ function isValidExpiry(value) {
   return year > now.getFullYear() || (year === now.getFullYear() && month >= now.getMonth() + 1);
 }
 
-
 cardNumber.addEventListener('input', () => {
   const digits = cardNumber.value.replace(/\D/g, '').slice(0, 19);
   cardNumber.value = digits.replace(/(.{4})/g, '$1 ').trim();
@@ -158,34 +153,36 @@ cardCvc.addEventListener('input', () => {
 });
 
 form.addEventListener('submit', event => {
-
-// This is a demo: nothing is sent anywhere and card data is never stored
-
-  event.preventDefault();
-
   const items = getItems();
-  if (items.length === 0) return;
 
-  const customerName = document.querySelector('#full-name').value.trim();
-  const email = document.querySelector('#email').value.trim();
-  const orderNumber = `MZ-${Date.now().toString().slice(-6)}`;
-  const total = formatPrice(getTotal(items));
+  if (items.length === 0) {
+    event.preventDefault();
+    return;
+  }
 
-  confirmationText.textContent =
-    `Thank you, ${customerName}! Your order ${orderNumber} for ${total} was received. ` +
-    `A confirmation will be sent to ${email}.`;
+  const order = {
+    number: `MZ-${Date.now().toString().slice(-6)}`,
+    total: getTotal(items),
+    items: items.map(item => ({
+      name: `${item.brand} ${item.model}`,
+      qty: item.qty,
+      price: item.price
+    }))
+  };
+
+  try {
+    sessionStorage.setItem('motozone-last-order', JSON.stringify(order));
+  } catch (error) {
+    console.error(error);
+  }
 
   clearCart();
-  form.reset();
-  updateCartBadge();
-
-  cartSection.hidden = true;
-  form.hidden = true;
-  confirmation.hidden = false;
-  confirmation.focus();
 });
 
-renderCart();
+async function init() {
+  updateCartBadge();
+  motorcycles = await getMotorcycles();
+  renderCart();
+}
 
-
-
+init();

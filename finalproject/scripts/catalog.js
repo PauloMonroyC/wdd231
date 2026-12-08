@@ -1,12 +1,13 @@
-import { motorcycles, categories } from "../data/motorcycles.mjs";
-import { updateCartBadge } from "../data/cart.mjs";
-import { createMotoCard, setupSpecsDialog } from "../data/ui.mjs";
+import { getMotorcycles } from '../data/data.mjs';
+import { updateCartBadge } from '../data/cart.mjs';
+import { createMotoCard,setupSpecsDialog } from '../data/ui.mjs';
 
 const filtersContainer = document.querySelector('#filters');
 const sortSelect = document.querySelector('#sort');
 const catalogContainer = document.querySelector('#catalog');
 const resultCount = document.querySelector('#result-count');
 
+let motorcycles = [];
 let activeCategory = 'All';
 
 function sortMotorcycles(list, sortBy) {
@@ -40,7 +41,10 @@ function renderCatalog() {
 }
 
 function renderFilters() {
-  ['All', ...categories].forEach(category => {
+    
+  const categories = ['All', ...new Set(motorcycles.map(moto => moto.category))];
+
+  categories.forEach(category => {
     const button = document.createElement('button');
 
     button.setAttribute('type', 'button');
@@ -60,9 +64,20 @@ function renderFilters() {
   });
 }
 
-updateCartBadge();
-setupSpecsDialog();
-renderFilters();
-renderCatalog();
+async function init() {
+  updateCartBadge();
+  setupSpecsDialog();
 
-sortSelect.addEventListener('change', renderCatalog);
+  motorcycles = await getMotorcycles();
+
+  if (motorcycles.length === 0) {
+    resultCount.textContent = 'Sorry, the motorcycles could not be loaded. Please try again later.';
+    return;
+  }
+
+  renderFilters();
+  renderCatalog();
+  sortSelect.addEventListener('change', renderCatalog);
+}
+
+init();

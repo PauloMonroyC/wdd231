@@ -1,0 +1,450 @@
+[
+  {
+    "id": "ktm-rc-390",
+    "brand": "KTM",
+    "model": "RC 390",
+    "category": "Sport",
+    "price": 5999,
+    "rating": 4.6,
+    "reviews": 212,
+    "image": "ktm-rc-390.webp",
+    "hero": true,
+    "featured": false,
+    "tagline": "Race inspired",
+    "description": "A lightweight supersport with racing genes. Sharp handling, a rev-happy single cylinder engine and a full fairing make it a track-day favorite that is still easy to live with.",
+    "features": [
+      "Full fairing with race-style graphics",
+      "Slipper clutch",
+      "Dual-channel ABS"
+    ],
+    "specs": {
+      "engine": "373 cc, single cylinder, 4-stroke",
+      "power": "44 hp",
+      "torque": "37 Nm",
+      "transmission": "6-speed",
+      "cooling": "Liquid cooled",
+      "abs": "Dual-channel ABS",
+      "weight": "Approx. 155 kg (dry)"
+    }
+  },
+  {
+    "id": "yamaha-mt-07",
+    "brand": "Yamaha",
+    "model": "MT-07",
+    "category": "Naked",
+    "price": 7999,
+    "rating": 4.8,
+    "reviews": 389,
+    "image": "yamaha-mt-07.webp",
+    "hero": false,
+    "featured": true,
+    "tagline": "The dark side of Japan",
+    "description": "A torquey twin-cylinder naked bike that is playful in the city and confident on the highway. One of the most loved middleweights for its balance of power and price.",
+    "features": [
+      "Punchy 689 cc twin engine",
+      "Upright, comfortable riding position",
+      "LED lighting"
+    ],
+    "specs": {
+      "engine": "689 cc, parallel twin",
+      "power": "73 hp",
+      "torque": "67 Nm",
+      "transmission": "6-speed",
+      "cooling": "Liquid cooled",
+      "abs": "ABS",
+      "weight": "Approx. 184 kg (wet)"
+    }
+  },
+  {
+    "id": "honda-cb500x",
+    "brand": "Honda",
+    "model": "CB500X",
+    "category": "Adventure",
+    "price": 7299,
+    "rating": 4.5,
+    "reviews": 176,
+    "image": "honda-cb500x.webp",
+    "hero": false,
+    "featured": false,
+    "tagline": "Ready for any road",
+    "description": "A friendly adventure bike with a smooth twin engine, long-travel suspension and a tall windscreen. Great for commuting during the week and touring on weekends.",
+    "features": [
+      "Long-travel suspension",
+      "Tall adjustable windscreen",
+      "Low maintenance parallel twin"
+    ],
+    "specs": {
+      "engine": "471 cc, parallel twin",
+      "power": "47 hp",
+      "torque": "43 Nm",
+      "transmission": "6-speed",
+      "cooling": "Liquid cooled",
+      "abs": "ABS",
+      "weight": "Approx. 199 kg (wet)"
+    }
+  },
+  {
+    "id": "kawasaki-ninja-400",
+    "brand": "Kawasaki",
+    "model": "Ninja 400",
+    "category": "Sport",
+    "price": 5299,
+    "rating": 4.7,
+    "reviews": 301,
+    "image": "kawasaki-ninja-400.webp",
+    "hero": false,
+    "featured": true,
+    "tagline": "Sport style for everyone",
+    "description": "A light and forgiving sport bike that is ideal for new and returning riders. Its aggressive looks hide a very friendly engine and an easy-to-control chassis.",
+    "features": [
+      "Aggressive sport bike styling",
+      "Assist and slipper clutch",
+      "Low seat height"
+    ],
+    "specs": {
+      "engine": "399 cc, parallel twin",
+      "power": "45 hp",
+      "torque": "38 Nm",
+      "transmission": "6-speed",
+      "cooling": "Liquid cooled",
+      "abs": "ABS",
+      "weight": "Approx. 168 kg (wet)"
+    }
+  },
+  {
+    "id": "royal-enfield-classic-350",
+    "brand": "Royal Enfield",
+    "model": "Classic 350",
+    "category": "Classic",
+    "price": 4899,
+    "rating": 4.4,
+    "reviews": 254,
+    "image": "royal-enfield-classic-350.webp",
+    "hero": false,
+    "featured": true,
+    "tagline": "Timeless and relaxed",
+    "description": "A retro-styled single with a relaxed character and plenty of chrome. Simple to ride, simple to maintain, and a head-turner at every stop.",
+    "features": [
+      "Classic retro design",
+      "Relaxed low-rev torque",
+      "Chrome details"
+    ],
+    "specs": {
+      "engine": "349 cc, single cylinder",
+      "power": "20 hp",
+      "torque": "27 Nm",
+      "transmission": "5-speed",
+      "cooling": "Air-oil cooled",
+      "abs": "ABS",
+      "weight": "Approx. 195 kg (wet)"
+    }
+  },
+  {
+    "id": "ducati-monster",
+    "brand": "Ducati",
+    "model": "Monster",
+    "category": "Naked",
+    "price": 11995,
+    "rating": 4.7,
+    "reviews": 143,
+    "image": "ducati-monster.webp",
+    "hero": false,
+    "featured": false,
+    "tagline": "Italian attitude",
+    "description": "An iconic Italian naked bike with a punchy L-twin engine and a slim, agile chassis. Premium components and electronics make it a thrill on twisty roads.",
+    "features": [
+      "L-twin Italian engine",
+      "Riding modes and cornering ABS",
+      "Compact and lightweight design"
+    ],
+    "specs": {
+      "engine": "937 cc, L-twin",
+      "power": "111 hp",
+      "torque": "93 Nm",
+      "transmission": "6-speed",
+      "cooling": "Liquid cooled",
+      "abs": "Cornering ABS",
+      "weight": "Approx. 188 kg (wet)"
+    }
+  },
+  {
+    "id": "triumph-bonneville-t120",
+    "brand": "Triumph",
+    "model": "Bonneville T120",
+    "category": "Classic",
+    "price": 12495,
+    "rating": 4.5,
+    "reviews": 98,
+    "image": "triumph-bonneville-t120.webp",
+    "hero": false,
+    "featured": false,
+    "tagline": "A legend, modernized",
+    "description": "A true British classic with modern electronics. Rich low-end torque, a beautiful finish and a comfortable seat make it great for long, relaxed rides.",
+    "features": [
+      "Classic British styling",
+      "Strong low-end torque",
+      "Traction control and ride modes"
+    ],
+    "specs": {
+      "engine": "1200 cc, parallel twin",
+      "power": "79 hp",
+      "torque": "105 Nm",
+      "transmission": "6-speed",
+      "cooling": "Liquid cooled",
+      "abs": "ABS",
+      "weight": "Approx. 235 kg (wet)"
+    }
+  },
+  {
+    "id": "bmw-g-310-gs",
+    "brand": "BMW",
+    "model": "G 310 GS",
+    "category": "Adventure",
+    "price": 5899,
+    "rating": 4.2,
+    "reviews": 87,
+    "image": "bmw-g-310-gs.webp",
+    "hero": false,
+    "featured": false,
+    "tagline": "Your first adventure",
+    "description": "A compact adventure bike with the GS look and a light, easy-to-handle chassis. A good first step towards exploring dirt roads and mountain trails.",
+    "features": [
+      "Light and easy to handle",
+      "Long-travel suspension",
+      "Full LED lighting"
+    ],
+    "specs": {
+      "engine": "313 cc, single cylinder",
+      "power": "34 hp",
+      "torque": "28 Nm",
+      "transmission": "6-speed",
+      "cooling": "Liquid cooled",
+      "abs": "ABS",
+      "weight": "Approx. 175 kg (wet)"
+    }
+  },
+  {
+    "id": "bajaj-pulsar-ns200",
+    "brand": "Bajaj",
+    "model": "Pulsar NS200",
+    "category": "Street",
+    "price": 2899,
+    "rating": 4.3,
+    "reviews": 160,
+    "image": "bajaj-pulsar-ns200.webp",
+    "hero": false,
+    "featured": false,
+    "tagline": "Everyday performance",
+    "description": "An affordable street bike with sporty looks and lively acceleration. Efficient in traffic, with a stiff frame that keeps it stable and fun on every ride.",
+    "features": [
+      "Great value for money",
+      "Lively liquid-cooled engine",
+      "Digital instrument cluster"
+    ],
+    "specs": {
+      "engine": "199.5 cc, single cylinder",
+      "power": "24 hp",
+      "torque": "18.5 Nm",
+      "transmission": "6-speed",
+      "cooling": "Liquid cooled",
+      "abs": "Single-channel ABS",
+      "weight": "Approx. 156 kg (wet)"
+    }
+  },
+  {
+    "id": "suzuki-v-strom-650",
+    "brand": "Suzuki",
+    "model": "V-Strom 650",
+    "category": "Adventure",
+    "price": 8999,
+    "rating": 4.6,
+    "reviews": 214,
+    "image": "suzuki-v-strom-650.webp",
+    "hero": false,
+    "featured": false,
+    "tagline": "Built for the long road",
+    "description": "A proven touring-adventure bike with a smooth V-twin engine, a comfortable seat and a big windscreen. It is a favorite for long trips and daily commuting alike.",
+    "features": [
+      "Smooth and reliable V-twin engine",
+      "Comfortable for two riders",
+      "Traction control"
+    ],
+    "specs": {
+      "engine": "645 cc, V-twin",
+      "power": "70 hp",
+      "torque": "62 Nm",
+      "transmission": "6-speed",
+      "cooling": "Liquid cooled",
+      "abs": "ABS",
+      "weight": "Approx. 213 kg (wet)"
+    }
+  },
+  {
+    "id": "honda-rebel-500",
+    "brand": "Honda",
+    "model": "Rebel 500",
+    "category": "Cruiser",
+    "price": 6499,
+    "rating": 4.5,
+    "reviews": 187,
+    "image": "honda-rebel-500.webp",
+    "hero": false,
+    "featured": false,
+    "tagline": "Low, lean and easy",
+    "description": "A modern bobber-style cruiser with a very low seat and a friendly parallel twin. Easy to ride for beginners and stylish enough for any rider.",
+    "features": [
+      "Very low seat height",
+      "Slipper clutch",
+      "Minimalist bobber style"
+    ],
+    "specs": {
+      "engine": "471 cc, parallel twin",
+      "power": "45 hp",
+      "torque": "43 Nm",
+      "transmission": "6-speed",
+      "cooling": "Liquid cooled",
+      "abs": "ABS",
+      "weight": "Approx. 191 kg (wet)"
+    }
+  },
+  {
+    "id": "harley-davidson-nightster",
+    "brand": "Harley-Davidson",
+    "model": "Nightster",
+    "category": "Cruiser",
+    "price": 13499,
+    "rating": 4.4,
+    "reviews": 76,
+    "image": "harley-davidson-nightster.webp",
+    "hero": false,
+    "featured": false,
+    "tagline": "Modern American muscle",
+    "description": "A new generation of Harley-Davidson with a liquid-cooled V-twin, a low stance and riding modes. It keeps the classic cruiser attitude with modern performance.",
+    "features": [
+      "Revolution Max V-twin engine",
+      "Selectable riding modes",
+      "Low and aggressive stance"
+    ],
+    "specs": {
+      "engine": "975 cc, V-twin",
+      "power": "90 hp",
+      "torque": "95 Nm",
+      "transmission": "6-speed",
+      "cooling": "Liquid cooled",
+      "abs": "ABS",
+      "weight": "Approx. 221 kg (wet)"
+    }
+  },
+  {
+    "id": "yamaha-yzf-r3",
+    "brand": "Yamaha",
+    "model": "YZF-R3",
+    "category": "Sport",
+    "price": 5499,
+    "rating": 4.6,
+    "reviews": 242,
+    "image": "yamaha-yzf-r3.webp",
+    "hero": false,
+    "featured": false,
+    "tagline": "Born from the R-series",
+    "description": "A lightweight sport bike with the looks of the R1 and a smooth, rev-happy twin engine. A great choice to learn, commute, or enjoy the track.",
+    "features": [
+      "R-series inspired fairing",
+      "Light and agile chassis",
+      "Full LED lighting"
+    ],
+    "specs": {
+      "engine": "321 cc, parallel twin",
+      "power": "41 hp",
+      "torque": "29.6 Nm",
+      "transmission": "6-speed",
+      "cooling": "Liquid cooled",
+      "abs": "ABS",
+      "weight": "Approx. 169 kg (wet)"
+    }
+  },
+  {
+    "id": "kawasaki-z900",
+    "brand": "Kawasaki",
+    "model": "Z900",
+    "category": "Naked",
+    "price": 9299,
+    "rating": 4.7,
+    "reviews": 268,
+    "image": "kawasaki-z900.webp",
+    "hero": false,
+    "featured": false,
+    "tagline": "Sugomi design",
+    "description": "A powerful inline-four naked bike with a strong engine, sharp handling and an aggressive look. Fast, smooth and very comfortable for everyday riding.",
+    "features": [
+      "Strong inline-four engine",
+      "Traction control and ride modes",
+      "Aggressive Sugomi styling"
+    ],
+    "specs": {
+      "engine": "948 cc, inline four",
+      "power": "123 hp",
+      "torque": "98.6 Nm",
+      "transmission": "6-speed",
+      "cooling": "Liquid cooled",
+      "abs": "ABS",
+      "weight": "Approx. 212 kg (wet)"
+    }
+  },
+  {
+    "id": "royal-enfield-himalayan",
+    "brand": "Royal Enfield",
+    "model": "Himalayan",
+    "category": "Adventure",
+    "price": 4599,
+    "rating": 4.3,
+    "reviews": 205,
+    "image": "royal-enfield-himalayan.webp",
+    "hero": false,
+    "featured": false,
+    "tagline": "Made for the mountains",
+    "description": "A simple and tough adventure bike designed for rough roads. Long-travel suspension and a durable single engine make it ideal for mountain trails.",
+    "features": [
+      "Long-travel suspension",
+      "Simple and easy to repair",
+      "Tough steel frame"
+    ],
+    "specs": {
+      "engine": "411 cc, single cylinder",
+      "power": "24 hp",
+      "torque": "32 Nm",
+      "transmission": "5-speed",
+      "cooling": "Air cooled",
+      "abs": "ABS",
+      "weight": "Approx. 199 kg (wet)"
+    }
+  },
+  {
+    "id": "bmw-r-1250-gs",
+    "brand": "BMW",
+    "model": "R 1250 GS",
+    "category": "Adventure",
+    "price": 20495,
+    "rating": 4.8,
+    "reviews": 121,
+    "image": "bmw-r-1250-gs.webp",
+    "hero": false,
+    "featured": false,
+    "tagline": "The ultimate adventure",
+    "description": "The reference for adventure touring. A powerful boxer engine, advanced electronics and long-distance comfort make it ready for any continent.",
+    "features": [
+      "Powerful boxer engine",
+      "Advanced electronic riding modes",
+      "Excellent long-distance comfort"
+    ],
+    "specs": {
+      "engine": "1254 cc, boxer twin",
+      "power": "136 hp",
+      "torque": "143 Nm",
+      "transmission": "6-speed",
+      "cooling": "Air and liquid cooled",
+      "abs": "ABS Pro",
+      "weight": "Approx. 249 kg (wet)"
+    }
+  }
+]

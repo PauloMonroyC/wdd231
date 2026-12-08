@@ -1,5 +1,5 @@
 @media only screen and (min-width: 38rem) {
-    
+
     header {
         grid-template-columns: auto 1fr auto auto;
         column-gap: 12px;
@@ -18,18 +18,18 @@
         margin: 0;
     }
 
-     .navigation ul {
+    .navigation ul {
         display: flex;
         gap: 0.25rem;
     }
 
-     .navigation a {
+    .navigation a {
         padding: 0.5rem 0.9rem;
         border-top: none;
         border-bottom: 3px solid transparent;
     }
 
-     .navigation li.current a {
+    .navigation li.current a {
         border-left: none;
         border-bottom-color: var(--accent-color);
     }
@@ -42,16 +42,16 @@
     .moto-grid {
         grid-template-columns: repeat(2, 1fr);
     }
-
 }
 
 @media only screen and (min-width: 48rem) {
 
-     main {
+    main {
         margin-top: 2rem;
         padding: 0 1.5rem;
     }
 
+    /* Hero: photo on the left, text on the right, four stats below */
     .hero {
         grid-template-columns: 1.1fr 1fr;
         align-items: center;
@@ -70,16 +70,23 @@
         grid-template-columns: repeat(4, 1fr);
     }
 
+    /* Home: three motorcycles in one row */
     .featured .moto-grid {
         grid-template-columns: repeat(3, 1fr);
     }
 
-     .cart-layout {
+    .thanks-grid {
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+    }
+
+    /* Cart: form on the left, summary on the right */
+    .cart-layout {
         grid-template-columns: 1fr 26rem;
         align-items: start;
     }
 
-      .checkout-form {
+    .checkout-form {
         grid-column: 1;
         grid-row: 1;
     }

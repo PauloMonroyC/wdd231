@@ -55,8 +55,9 @@ export function createImage(moto, { eager = false, width = 600, height = 400 } =
   img.setAttribute('height', height);
   img.setAttribute('loading', eager ? 'eager' : 'lazy');
   if (eager) img.setAttribute('fetchpriority', 'high');
-  
-   img.addEventListener('error', () => {
+
+  // If the photo is missing, show the placeholder instead of a broken icon
+  img.addEventListener('error', () => {
     img.setAttribute('src', FALLBACK_IMAGE);
   }, { once: true });
 
@@ -128,6 +129,8 @@ export function createMotoCard(moto, { headingLevel = 'h3', eager = false } = {}
   return card;
 }
 
+/* ---------- Specs modal ---------- */
+
 let currentMoto = null;
 
 export function setupSpecsDialog() {
@@ -136,12 +139,11 @@ export function setupSpecsDialog() {
 
   dialog.querySelector('.close').addEventListener('click', () => dialog.close());
 
-  // Close when the dark backdrop is clicked
   dialog.addEventListener('click', event => {
     if (event.target === dialog) dialog.close();
   });
 
-    dialog.querySelector('#specs-add').addEventListener('click', event => {
+  dialog.querySelector('#specs-add').addEventListener('click', event => {
     if (currentMoto) handleAdd(currentMoto, event.currentTarget);
   });
 }
@@ -173,5 +175,3 @@ export function openSpecs(moto) {
 
   dialog.showModal();
 }
-
-
