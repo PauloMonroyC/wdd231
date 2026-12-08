@@ -10,7 +10,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://paulomonroyc.github.io/wdd231/finalproject/index.html">
     <meta property="og:title" content="MotoZone | Find Your Next Motorcyle">
-    <meta property="og:description" content="Explor MotoZone and discover motorcycles for every style and adventure. Compare models, explore specifications, and find your nest ride.">
+    <meta property="og:description" content="Explore MotoZone and discover motorcycles for every style and adventure. Compare models, explore specifications, and find your nest ride.">
     <meta property="og:image" content="https://paulomonroyc.github.io/wdd231/finalproject/images/horizontal-image.jpg">
     <meta property="og:image:width" content="1200"> 
     <meta property="og:image:height" content="630">   
@@ -25,7 +25,6 @@
     <script src="scripts/date.js" defer></script>
     <script type="module" src="scripts/home.js"></script>
 
-
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -36,33 +35,63 @@
 
     <link rel="canonical" href="https://paulomonroyc.github.io/wdd231/finalproject/index.html">
 
-
 </head>
 <body>
+
+    <a class="skip-link" href="#main">Skip to main content</a>
     
     <header>
-        <img src="images/logo-horizontal-dark.svg" alt="Moto Zone logo" width="260" height="60">
-        <div class="spanname">
+        <a class="brand" href="index.html">
+            <img id="brand-logo" src="images/logo-horizontal-dark.svg" alt="Moto Zone logo" width="260" height="60">
             <span>MotoZone</span>
-        </div>
+        </a>
+        
+        
+        <nav id="nav-bar" class="navigation" aria-label="Main">
+            <ul>
+                <li class="current"><a href="index.html" aria-current="page">HOME</a></li>
+                <li><a href="catalog.html">CATALOG</a></li>
+                <li><a href="cart.html">SHOPPING CART</a></li>
+            </ul>
+        </nav>
+        <a class="cart-link" href="cart.html" aria-label="Shopping cart, 0 items">
+            <svg class="cart-icon" vieBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+                <path d="M3 4h2l2.4 10.2a2 2 0 0 0 2 1.5h7.4a2 2 0 0 0 1.9-1.4L20.5 8H6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="10" cy="20" r="1.5" fill="currentColor"/>
+                <circle cx="17" cy="20" r="1.5" fill="currentColor"/>
+            </svg>
+            <span id="cart-count" class="cart-badge" hidden>0</span>
+        </a>
 
         <button id="theme-toggle" class="theme-toggle" aria-label="Toggle light mode" aria-pressed="false">◐</button>
         <button id="ham-btn" class="hamburguer" aria-label="Toggle navigation menu" aria-expanded="false"></button>
-    </header> 
-
-    <nav id="nav-bar" class="navigation">
-        <ul>
-            <li class="current"><a href="index.html">HOME</a></li>
-            <li><a href="catalog.html">CATALOG</a></li>
-            <li><a href="carrito.html">SHOPPING CART</a></li>
-        </ul>
-        
-    </nav>
-
-    <main>
        
+    </header> 
+    
+    <main id="main">
+       
+        <h1 class="visually-hidden"> MotoZone: find your next motorcycle</h1>
+        
+        <div id="hero" class="hero"></div>
 
+        <section class="featured" aria-labelledby="featured-title">
+            <h2 id="featured-title" class="section-title">Featured Motorcycles</h2>
+            <div id="featured" class="moto-grid"></div>
+            <p class="section-cta"><a class="btn btn-outline" href="catalog.html">View the full catalog</a></p>
+        </section>
 
+        <dialog id="specs-dialog" aria-labelledby="specs-title">
+            <h2 id="specs-title"></h2>
+            <p id="specs-rating" class="rating"></p>
+            <dl id="specs-list" class="specs-list"></dl>
+            <p id="specs-price" class="price"></p>
+            <div class="dialog-actions">
+                <button type="button" id="specs-add" class="btn">Add to cart</button>
+                <button type="button" class="btn btn-outline close">Close</button>
+            </div>
+        </dialog>
+
+        <p id="car-status" class="visually-hidden" role="status"></p>
 
     </main>
 

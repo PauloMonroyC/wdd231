@@ -1,14 +1,17 @@
 const themeToggle = document.querySelector('#theme-toggle');
 const root = document.documentElement;
+const brandLogo = document.querySelector('#brand-logo')
 
 function applyTheme(theme) {
     root.setAttribute('data-theme', theme);
-    themeToggle.setAttribute('aria-pressed', theme === 'dark');
+    themeToggle.setAttribute('aria-pressed', theme === 'light');
     
-    const logo = document.querySelector('header img');
-    logo.setAttribute('src', theme === 'dark'
-        ? 'images/logo-horizontal-dark.svg'
-        : 'images/logo-horizontal-light.svg');
+    if (brandLogo) {
+    brandLogo.setAttribute(
+      'src',
+      theme === 'light' ? 'images/logo-icon-light.svg' : 'images/logo-icon-dark.svg'
+    );
+  }
 }
 
 let savedTheme = null;
@@ -18,12 +21,10 @@ try {
     console.error(error);
 }
 
-const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-applyTheme(savedTheme || (prefersDark ? 'dark' : 'light'));
-
+applyTheme(savedTheme || 'dark');
 
 themeToggle.addEventListener('click', () => {
-    const newTheme = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    const newTheme = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
     applyTheme(newTheme);
 
     try {

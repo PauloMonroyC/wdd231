@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MotoZone | Find Your Next Motorcyle</title>
-    <meta name="description" content="Explor MotoZone and discover motorcycles for every style and adventure. Compare models, explore specifications, and find your nest ride.">
+    <title>Morocycle Catalog | Motozone</title>
+    <meta name="description" content="Browse the MotoZone motorcycle catalog. Filter by category, sort by price or rating, compare specifications, and add your favorite bike to the cart.">
     <meta name="author" content="Paulo Andree Monroy Cotrina">
 
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://paulomonroyc.github.io/wdd231/finalproject/index.html">
-    <meta property="og:title" content="MotoZone | Find Your Next Motorcyle">
-    <meta property="og:description" content="Explor MotoZone and discover motorcycles for every style and adventure. Compare models, explore specifications, and find your nest ride.">
+    <meta property="og:url" content="https://paulomonroyc.github.io/wdd231/finalproject/catalog.html">
+    <meta property="og:title" content="Morocycle Catalog | Motozone">
+    <meta property="og:description" content="Browse the MotoZone motorcycle catalog. Filter by category, sort by price or rating, compare specifications, and add your favorite bike to the cart.">
     <meta property="og:image" content="https://paulomonroyc.github.io/wdd231/finalproject/images/horizontal-image.jpg">
     <meta property="og:image:width" content="1200"> 
     <meta property="og:image:height" content="630">   
@@ -23,43 +23,85 @@
     <script src="scripts/navigation.js" defer></script>
     <script src="scripts/darkmode.js" defer></script>
     <script src="scripts/date.js" defer></script>
-
+    <script type="module" src="scripts/catalog.js"></script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <link rel="icon" href="/finalproject/images/favicon.ico">
+    <link rel="icon" href="/finalproject/images/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/finalproject/images/favicon.ico" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/finalproject/images/apple-touch-icon.png">
 
-    <link rel="canonical" href="https://paulomonroyc.github.io/wdd231/finalproject/index.html">
-
+    <link rel="canonical" href="https://paulomonroyc.github.io/wdd231/finalproject/catalog.html">
 
 </head>
+
 <body>
     
-    <header>
-        <img src="images/logo-horizontal-dark.svg" alt="Moto Zone logo" width="260" height="60">
-        <div class="spanname">
+    <a class="skip-link" href="#main">Skip to main content</a>
+    
+   <header>
+        <a class="brand" href="index.html">
+            <img id="brand-logo" src="images/logo-horizontal-dark.svg" alt="Moto Zone logo" width="260" height="60">
             <span>MotoZone</span>
-        </div>
+        </a>
+        
+        
+        <nav id="nav-bar" class="navigation" aria-label="Main">
+            <ul>
+                <li><a href="index.html">HOME</a></li>
+                <li class="current"><a href="catalog.html" aria-current="page">CATALOG</a></li>
+                <li><a href="cart.html">SHOPPING CART</a></li>
+            </ul>
+        </nav>
+        <a class="cart-link" href="cart.html" aria-label="Shopping cart, 0 items">
+            <svg class="cart-icon" vieBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+                <path d="M3 4h2l2.4 10.2a2 2 0 0 0 2 1.5h7.4a2 2 0 0 0 1.9-1.4L20.5 8H6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="10" cy="20" r="1.5" fill="currentColor"/>
+                <circle cx="17" cy="20" r="1.5" fill="currentColor"/>
+            </svg>
+            <span id="cart-count" class="cart-badge" hidden>0</span>
+        </a>
 
         <button id="theme-toggle" class="theme-toggle" aria-label="Toggle light mode" aria-pressed="false">◐</button>
         <button id="ham-btn" class="hamburguer" aria-label="Toggle navigation menu" aria-expanded="false"></button>
+       
     </header> 
 
-    <nav id="nav-bar" class="navigation">
-        <ul>
-            <li><a href="index.html">HOME</a></li>
-            <li class="current"><a href="catalog.html">CATALOG</a></li>
-            <li><a href="carrito.html">SHOPPING CART</a></li>
-        </ul>
-        
-    </nav>
-
     <main>
-       
+        <h1>Motorcycle Catalog</h1>
+        <p class="intro">Choose a category, sort the list, and open specs of any motorcycle before it to your cart.</p>
 
+        <div class="catalog-controls">
+            <div id="filters" class="filters" role="group" aria-label="Filter by category"></div>
 
+            <label class="sort-label">Sort by
+                <select name="sort" id="sort">
+                    <option value="featured">Featured</option>
+                    <option value="price-asc">Price: low to high</option>
+                    <option value="price-desc">Price: high to low</option>    
+                    <option value="rating">Top rated</option>    
+                </select>
+            </label>
+        </div>
+
+        <p id="result-count" class="result-count" role="status"></p>
+
+        <div id="catalog" class="moto-grid"></div>
+
+        <dialog id="specs-dialog" aria-labelledby="specs-title">
+            <h2 id="specs-title"></h2>
+            <p id="specs-rating" class="rating"></p>
+            <dl id="specs-list" class="specs-list"></dl>
+            <p id="specs" class="price"></p>
+            <div class="dialog-actions">
+                <button type="button" id="specs-add" class="btn">Add to cart</button>
+                <button type="button" class="btn btn-outline close">Close</button>    
+            </div>
+        </dialog>
+
+        <p id="cart-status" class="visually-hidden" role="status"></p>
 
     </main>
 
