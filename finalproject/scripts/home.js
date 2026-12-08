@@ -1,9 +1,9 @@
-import { motorcycles } from "../../data/motorcycles.mjs";
-import { updateCartBadge } from "../data/cart.mjs";
-
+import { motorcycles } from "../data/motorcycles.mjs";
+import { updateCartBadge } from './cart.mjs';
 import {
-    createMotoCard, createImage, createRating, formatPrice, handleAdd, openSpecs, setupSpecsDialog
-} from "../ui.mjs";
+  createMotoCard, createImage, createRating,
+  formatPrice, handleAdd, openSpecs, setupSpecsDialog
+} from './ui.mjs';
 
 const heroContainer = document.querySelector('#hero');
 const featuredContainer = document.querySelector('#featured');
