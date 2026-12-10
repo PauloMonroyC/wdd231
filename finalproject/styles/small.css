@@ -72,7 +72,7 @@ img {
 }
 
 [hidden] {
-    display: none !important;
+    display: none;
 }
 
 .visually-hidden {
@@ -888,8 +888,11 @@ footer a {
 /* ===================== MOTION ===================== */
 
 @media (prefers-reduced-motion: reduce) {
-    * {
-        animation: none !important;
-        transition: none !important;
+    :root *,
+    :root *::before,
+    :root *::after {
+        animation: none;
+        transition: none;
+        scroll-behavior: auto;
     }
 }
