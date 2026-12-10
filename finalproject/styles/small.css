@@ -314,7 +314,7 @@ main > h1 {
     position: relative;
     display: grid;
     gap: 1.25rem;
-    min-height: 40rem;
+    min-height: 50rem;
     padding: 1.25rem 1rem 1.5rem;
     overflow: hidden;
     background-color: var(--surface-color);
@@ -404,6 +404,11 @@ main > h1 {
     display: grid;
     grid-template-columns: 1fr;
     gap: 1rem;
+}
+
+#featured {
+    align-content: start;
+    min-height: 30rem;
 }
 
 .moto-card {
