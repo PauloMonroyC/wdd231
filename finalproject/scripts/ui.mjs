@@ -56,7 +56,6 @@ export function createImage(moto, { eager = false, width = 600, height = 400 } =
   img.setAttribute('loading', eager ? 'eager' : 'lazy');
   if (eager) img.setAttribute('fetchpriority', 'high');
 
-  // If the photo is missing, show the placeholder instead of a broken icon
   img.addEventListener('error', () => {
     img.setAttribute('src', FALLBACK_IMAGE);
   }, { once: true });
