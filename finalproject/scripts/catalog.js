@@ -1,6 +1,6 @@
-import { getMotorcycles } from '../data/data.mjs';
-import { updateCartBadge } from '../data/cart.mjs';
-import { createMotoCard,setupSpecsDialog } from '../data/ui.mjs';
+import { getMotorcycles } from './data.mjs';
+import { updateCartBadge } from './cart.mjs';
+import { createMotoCard, setupSpecsDialog } from './ui.mjs';
 
 const filtersContainer = document.querySelector('#filters');
 const sortSelect = document.querySelector('#sort');
