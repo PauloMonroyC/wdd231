@@ -1,6 +1,6 @@
-import { getMotorcycles } from '../data/data.mjs';
-import { getCart, changeQuantity, removeFromCart, clearCart, updateCartBadge } from '../data/cart.mjs';
-import { formatPrice, announce } from '../data/ui.mjs';
+import { getMotorcycles } from './data.mjs';
+import { getCart, changeQuantity, removeFromCart, clearCart, updateCartBadge } from './cart.mjs';
+import { formatPrice, announce } from './ui.mjs';
 
 const cartList = document.querySelector('#cart-items');
 const cartEmpty = document.querySelector('#cart-empty');
