@@ -86,16 +86,17 @@
         align-items: start;
     }
 
-    .checkout-form {
+    .cart-layout > .checkout-form {
         grid-column: 1;
         grid-row: 1;
     }
 
-    .cart-panel {
+    .cart-layout > .cart-panel {
         grid-column: 2;
         grid-row: 1;
         position: sticky;
         top: 1rem;
+
     }
 
     footer {
